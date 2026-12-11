@@ -61,10 +61,20 @@ const Home = () => {
                     <p className="mt-2 text-base leading-relaxed text-gray-600 sm:mt-3 sm:text-lg dark:text-gray-400">
                         Every tracker payload parameter with its type, warehouse column and an example value. Click any value to copy it.
                     </p>
-                    <p className="flex items-start gap-1.5 mt-4 text-sm text-gray-500 dark:text-gray-500">
-                        <InfoIcon className="size-4 mt-0.5 shrink-0" />
-                        Non-official reference based on the official Snowplow docs. Changes may happen without further notice.
-                    </p>
+                    <div role="note" className="flex items-start gap-2.5 px-4 py-3 mt-5 text-sm leading-relaxed border rounded-xl text-primary-900 bg-primary-50 border-primary-200 dark:text-primary-100 dark:bg-primary-400/10 dark:border-primary-400/25">
+                        <InfoIcon className="size-5 shrink-0 text-primary-600 dark:text-primary-300" />
+                        <p>
+                            <strong className="font-semibold">Non-official reference</strong> compiled from the{' '}
+                            <a
+                                href="https://docs.snowplow.io/docs/fundamentals/canonical-event/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium underline underline-offset-2 decoration-primary-400/60 hover:decoration-current"
+                            >
+                                official Snowplow docs
+                            </a>. It may be out of date. When in doubt, the official docs are right.
+                        </p>
+                    </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
