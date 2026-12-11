@@ -26,6 +26,11 @@ const Category = ({ category, query = '' }: { category: CategoryModel; query?: s
           {visible.length}
         </span>
       </header>
+      {category.note && (
+        <p className="px-4 py-2.5 text-xs leading-relaxed text-gray-600 border-b border-gray-100 dark:text-gray-400 dark:border-gray-800">
+          {category.note}
+        </p>
+      )}
       <div className="divide-y divide-gray-100 dark:divide-gray-800">
         {visible.map((subcategory: Subcategory) => (
           <SubcategoryComponent key={subcategory.parameter} subcategory={subcategory} query={query} />
