@@ -8,7 +8,9 @@ const Footer = () => (
             <p>
                 Built {new Date().getFullYear()} by <a href="https://www.hermann.digital" target="_blank" rel="noopener noreferrer" className={link}>hermann.digital</a>
                 {' · '}
-                Template by <a href="https://github.com/tailwindcomponents" target="_blank" rel="noopener noreferrer" className={link}>Tailwind Components</a>
+                Based on an <a href="https://github.com/tailwindcomponents/cheatsheet" target="_blank" rel="noopener noreferrer" className={link}>MIT-licensed cheat sheet</a> by Tailwind Components
+                {' · '}
+                <a href="/LICENSE.txt" target="_blank" rel="noopener noreferrer" className={link}>License</a>
             </p>
         </div>
     </footer>
