@@ -274,12 +274,13 @@
     {
         "title": "Timestamp parameters",
         "link": "https://docs.snowplow.io/docs/events/timestamps/",
+        "note": "The pipeline calculates derived_tstamp from these: it is ttm if set, otherwise Collector receive time − (stm − dtm).",
         "content": [
             {
                 "title": "Device created timestamp",
                 "parameter": "dtm",
-                "link": "https://docs.snowplow.io/docs/fundamentals/canonical-event/#time-and-date-fields",
-                "description": "Timestamp when event occurred, as recorded by client device",
+                "link": "https://docs.snowplow.io/docs/events/timestamps/",
+                "description": "Device time when the event was created; not necessarily correct",
                 "table": [
                     [
                         "parameter:",
@@ -302,8 +303,8 @@
             {
                 "title": "Device sent timestamp",
                 "parameter": "stm",
-                "link": "https://docs.snowplow.io/docs/fundamentals/canonical-event/#time-and-date-fields",
-                "description": "Timestamp when event was sent by client device to collector",
+                "link": "https://docs.snowplow.io/docs/events/timestamps/",
+                "description": "Device time when the event was successfully sent to the Collector; not necessarily correct",
                 "table": [
                     [
                         "parameter:",
@@ -326,8 +327,8 @@
             {
                 "title": "True timestamp",
                 "parameter": "ttm",
-                "link": "https://docs.snowplow.io/docs/fundamentals/canonical-event/#time-and-date-fields",
-                "description": "User-set exact timestamp",
+                "link": "https://docs.snowplow.io/docs/events/timestamps/",
+                "description": "Exact timestamp set in your tracking code; becomes derived_tstamp",
                 "table": [
                     [
                         "parameter:",
