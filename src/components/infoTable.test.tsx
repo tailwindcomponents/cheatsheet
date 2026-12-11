@@ -19,13 +19,13 @@ describe('InfoTable', () => {
         (clipboardUtil.copyTextToClipboard as jest.Mock).mockResolvedValue(undefined);
 
         render(<InfoTable table={[['param1', 'val1']]} />);
-        const cell = screen.getByText('param1');
+        const cell = screen.getByText('val1');
 
         await act(async () => {
             fireEvent.click(cell);
         });
 
-        expect(screen.getByRole('alert')).toHaveTextContent('"param1" copied into your clipboard');
+        expect(screen.getByRole('alert')).toHaveTextContent('Copied "val1" to clipboard');
 
         // Fast forward 4 seconds - still visible
         act(() => {
@@ -44,7 +44,7 @@ describe('InfoTable', () => {
         (clipboardUtil.copyTextToClipboard as jest.Mock).mockResolvedValue(undefined);
 
         render(<InfoTable table={[['param1', 'val1']]} />);
-        const cell = screen.getByText('param1');
+        const cell = screen.getByText('val1');
 
         await act(async () => {
             fireEvent.click(cell);
@@ -80,7 +80,7 @@ describe('InfoTable', () => {
         (clipboardUtil.copyTextToClipboard as jest.Mock).mockRejectedValue(new Error('Permission denied'));
 
         render(<InfoTable table={[['param1', 'val1']]} />);
-        const cell = screen.getByText('param1');
+        const cell = screen.getByText('val1');
 
         await act(async () => {
             fireEvent.click(cell);
@@ -88,7 +88,20 @@ describe('InfoTable', () => {
 
         const alert = screen.getByRole('alert');
         expect(alert).toBeInTheDocument();
-        expect(alert).toHaveTextContent('Failed to copy "param1" to clipboard');
+        expect(alert).toHaveTextContent('Failed to copy "val1" to clipboard');
         expect(alert.className).toContain('bg-red-600');
+    });
+
+    test('copies the value when the label is clicked and shows a readable label', async () => {
+        (clipboardUtil.copyTextToClipboard as jest.Mock).mockResolvedValue(undefined);
+
+        render(<InfoTable table={[['column_name:', 'derived_tstamp']]} />);
+
+        await act(async () => {
+            fireEvent.click(screen.getByText('Column'));
+        });
+
+        expect(clipboardUtil.copyTextToClipboard).toHaveBeenCalledWith('derived_tstamp');
+        expect(screen.getByRole('alert')).toHaveTextContent('Copied "derived_tstamp" to clipboard');
     });
 });
