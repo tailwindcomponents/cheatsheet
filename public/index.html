@@ -13,6 +13,21 @@
 
     <title>Non-official Snowplow Tracker Protocol Cheat Sheet</title>
     <link rel="icon" type="image/svg+xml" href="%PUBLIC_URL%/favicon.svg" />
+    <meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Apply the saved theme before the first paint so the page doesn't flash. Keep in sync with src/utils/theme.ts. -->
+    <script>
+      (function () {
+        var dark = true;
+        try { dark = JSON.parse(localStorage.getItem('darkMode') || 'true') !== false; } catch (e) {}
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
 
     <!-- Google Tag Manager -->
     <script>

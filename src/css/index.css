@@ -1,5 +1,32 @@
-@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&display=swap");
-
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+
+@layer base {
+    html {
+        @apply bg-gray-50 text-gray-900 antialiased;
+        color-scheme: light;
+    }
+
+    html.dark {
+        @apply bg-gray-950 text-gray-100;
+        color-scheme: dark;
+    }
+
+    ::selection {
+        @apply bg-primary-200 text-primary-900;
+    }
+
+    mark {
+        @apply rounded-sm bg-amber-200 text-inherit dark:bg-amber-400/30;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white dark:ring-primary-400 dark:ring-offset-gray-950;
+    }
+
+    /* Hide the native clear button; the search field has its own. */
+    input[type="search"]::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+    }
+}

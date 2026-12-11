@@ -35,13 +35,10 @@ describe('Category component', () => {
         const firstHeader = screen.getByText('First Subcategory');
         fireEvent.click(firstHeader);
 
-        // Verify Description 1 is expanded (its container is not h-0)
-        const desc1 = screen.getByText('Description 1');
-        expect(desc1.parentElement?.className).not.toContain('h-0');
-
-        // Description 2 is collapsed
-        const desc2 = screen.getByText('Description 2');
-        expect(desc2.parentElement?.className).toContain('h-0');
+        // Description 1 is expanded, Description 2 is collapsed
+        expect(screen.getByText('Description 1')).toBeVisible();
+        expect(screen.getByText('Description 2')).not.toBeVisible();
+        expect(screen.getByRole('button', { name: /First Subcategory/ })).toHaveAttribute('aria-expanded', 'true');
 
         // Now simulate search filter: 'First Subcategory' has empty table, so it's filtered out
         const filteredCategoryData: CategoryModel = {
@@ -58,7 +55,26 @@ describe('Category component', () => {
         rerender(<Category category={filteredCategoryData} />);
 
         // Second Subcategory is now at position 0, but it should still be collapsed
-        const desc2AfterFilter = screen.getByText('Description 2');
-        expect(desc2AfterFilter.parentElement?.className).toContain('h-0');
+        expect(screen.getByText('Description 2')).not.toBeVisible();
+        expect(screen.getByRole('button', { name: /Second Subcategory/ })).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    test('renders nothing when no subcategory has visible rows', () => {
+        const { container } = render(<Category category={{
+            title: 'Empty',
+            link: 'https://example.com',
+            content: [{ title: 'Gone', parameter: 'x', link: 'https://example.com', description: '', table: [] }],
+        }} />);
+        expect(container).toBeEmptyDOMElement();
+    });
+
+    test('opens subcategories while searching and highlights the match', () => {
+        render(<Category category={{
+            title: 'Timestamps',
+            link: 'https://example.com',
+            content: [{ title: 'Device timestamp', parameter: 'dtm', link: 'https://example.com', description: 'When the event happened', table: [['type:', 'int']] }],
+        }} query="device" />);
+        expect(screen.getByText('When the event happened')).toBeVisible();
+        expect(screen.getByText('Device', { selector: 'mark' })).toBeInTheDocument();
     });
 });

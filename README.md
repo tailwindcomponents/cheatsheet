@@ -1,20 +1,14 @@
-<p align="center">
-    <img src="src/images/cheatsheet.png" alt="Ibis logo">
+# Snowplow Tracker Protocol Cheat Sheet
 
-## Tailwindcomponents Cheatsheet]
-This repo content a cheatsheet page from [tailwindcomponents.com](https://tailwindcomponents.com/cheatsheet/), it's react base app build with typescript.
+A non-official, searchable cheat sheet of the [Snowplow Tracker Protocol](https://docs.snowplow.io/docs/fundamentals/canonical-event/): every payload parameter with its type, warehouse column and an example value.
 
-<a href="https://github.com/tailwindcomponents/cheatsheet/blob/main/LICENSE">
-    <img src="https://img.shields.io/github/license/tailwindcomponents/cheatsheet">
-</a>
+<img src="src/images/cheatsheet.png" alt="Screenshot of the Snowplow Tracker Protocol cheat sheet">
 
-<a href="https://github.com/tailwindcomponents/cheatsheet/stargazers">
-    <img src="https://img.shields.io/github/stars/tailwindcomponents/cheatsheet">
-</a>
+- Search parameters, column names, examples and descriptions; matches are highlighted and opened.
+- Click any value to copy it. Press <kbd>/</kbd> to jump to the search, <kbd>Esc</kbd> to clear it.
+- Light and dark mode.
 
-<a href="https://twitter.com/TwComponents">
-    <img src="https://img.shields.io/twitter/url?label=Tailwindcomponents&style=social&url=https%3A%2F%2Ftwitter.com%2FTwComponents">
-</a>
+Built with React, TypeScript and Tailwind CSS, based on the [Tailwind Components cheat sheet](https://github.com/tailwindcomponents/cheatsheet).
 
 ## Project setup
 ```

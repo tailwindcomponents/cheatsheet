@@ -2,27 +2,37 @@ import React from 'react';
 import CategoryModel from '../modules/models/category';
 import Subcategory from '../modules/models/subcategory';
 import SubcategoryComponent from './subcategory';
-import classNames from "classnames";
+import { ExternalLinkIcon } from './icons';
 
-const Category = ({ category }: { category: CategoryModel }) => {
-  const hasVisibleContent = category.content.some((el: Subcategory) => el.table.length > 0);
+const Category = ({ category, query = '' }: { category: CategoryModel; query?: string }) => {
+  const visible = category.content.filter((el: Subcategory) => el.table.length > 0);
+  if (visible.length === 0) return null;
+
   return (
-    <div className={classNames("rounded-md bg-gray-100 dark:bg-gray-800 pt-4 m-2 overflow-hidden", {
-      "bg-opacity-20": !hasVisibleContent,
-    })}>
-      <a href={category.link} target="_blank" rel="noopener noreferrer">
-        <h2 className={classNames("px-3 py-2 mx-3 mb-2 font-bold text-gray-800 dark:bg-gray-700 dark:text-gray-200 tracking-wider bg-gray-200 rounded-md hover:bg-primary dark:hover:bg-primary", {
-          "bg-opacity-10": !hasVisibleContent,
-          "text-opacity-20": !hasVisibleContent
-        })}>{category.title}</h2>
-      </a>
-      {
-        category.content.map((subcategory: Subcategory) => {
-          return subcategory.table.length > 0 && <SubcategoryComponent key={subcategory.parameter} subcategory={subcategory} />;
-        })
-      }
-    </div>
-  )
+    <section className="mb-4 overflow-hidden bg-white border border-gray-200 shadow-sm rounded-xl dark:bg-gray-900 dark:border-gray-800 dark:shadow-none">
+      <header className="flex items-center gap-2 px-4 py-3 border-b border-gray-100 dark:border-gray-800">
+        <h2 className="flex-1 text-sm font-semibold text-gray-900 dark:text-gray-100">
+          <a
+            href={category.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded group hover:text-primary-700 dark:hover:text-primary-300"
+          >
+            {category.title}
+            <ExternalLinkIcon className="text-gray-400 transition-opacity opacity-0 size-3.5 group-hover:opacity-100 group-focus-visible:opacity-100" />
+          </a>
+        </h2>
+        <span className="px-2 text-xs font-medium tabular-nums text-gray-500 bg-gray-100 rounded-full py-0.5 dark:bg-gray-800 dark:text-gray-400" title={`${visible.length} parameters`}>
+          {visible.length}
+        </span>
+      </header>
+      <div className="divide-y divide-gray-100 dark:divide-gray-800">
+        {visible.map((subcategory: Subcategory) => (
+          <SubcategoryComponent key={subcategory.parameter} subcategory={subcategory} query={query} />
+        ))}
+      </div>
+    </section>
+  );
 };
 
 export default Category;
